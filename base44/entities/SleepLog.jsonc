@@ -1,0 +1,91 @@
+{
+  "type": "object",
+  "name": "SleepLog",
+  "description": "One night of sleep, logged by the student.",
+  "properties": {
+    "date": {
+      "type": "string",
+      "format": "date",
+      "description": "Morning the night ended (YYYY-MM-DD)"
+    },
+    "bedtime": {
+      "type": "string",
+      "description": "Time the student went to bed, 24h e.g. 22:15"
+    },
+    "wake_time": {
+      "type": "string",
+      "description": "Time the student woke up, 24h e.g. 07:00"
+    },
+    "hours_slept": {
+      "type": "number",
+      "description": "Hours between bedtime and wake time"
+    },
+    "quality": {
+      "type": "string",
+      "enum": [
+        "poor",
+        "okay",
+        "good"
+      ],
+      "enumColors": [
+        "red",
+        "yellow",
+        "green"
+      ],
+      "default": "okay"
+    },
+    "wind_down_done": {
+      "type": "boolean",
+      "description": "Whether the wind-down routine was completed",
+      "default": false
+    },
+    "note": {
+      "type": "string",
+      "description": "Optional note about the night"
+    }
+  },
+  "required": [
+    "date"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

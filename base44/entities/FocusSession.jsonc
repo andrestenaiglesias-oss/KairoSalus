@@ -1,0 +1,95 @@
+{
+  "type": "object",
+  "name": "FocusSession",
+  "description": "A completed or abandoned focus block, used for daily focus totals and limits.",
+  "properties": {
+    "subject": {
+      "type": "string",
+      "description": "What the student worked on"
+    },
+    "day": {
+      "type": "string",
+      "format": "date",
+      "description": "Day of the session (YYYY-MM-DD)"
+    },
+    "planned_minutes": {
+      "type": "number",
+      "description": "Length the session was set to"
+    },
+    "completed_minutes": {
+      "type": "number",
+      "description": "Minutes actually focused"
+    },
+    "interruptions": {
+      "type": "number",
+      "description": "Times the student left the timer",
+      "default": 0
+    },
+    "strict": {
+      "type": "boolean",
+      "description": "Whether strict mode was on",
+      "default": false
+    },
+    "started_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the session began"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "completed",
+        "ended_early"
+      ],
+      "enumColors": [
+        "green",
+        "yellow"
+      ],
+      "default": "completed"
+    }
+  },
+  "required": [
+    "day"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

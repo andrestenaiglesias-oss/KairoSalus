@@ -1,0 +1,102 @@
+{
+  "type": "object",
+  "name": "Task",
+  "description": "A study task or assignment on the student's plan.",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "What the task is"
+    },
+    "subject": {
+      "type": "string",
+      "description": "School subject, e.g. Biology"
+    },
+    "due_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date the task is due (YYYY-MM-DD)"
+    },
+    "scheduled_time": {
+      "type": "string",
+      "description": "Planned start time in 24h format, e.g. 16:30"
+    },
+    "duration_minutes": {
+      "type": "number",
+      "description": "Planned length in minutes"
+    },
+    "priority": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high"
+      ],
+      "enumColors": [
+        "gray",
+        "yellow",
+        "red"
+      ],
+      "default": "medium"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "todo",
+        "done"
+      ],
+      "enumColors": [
+        "blue",
+        "green"
+      ],
+      "default": "todo"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Optional notes"
+    }
+  },
+  "required": [
+    "title"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

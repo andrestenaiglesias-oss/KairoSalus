@@ -1,0 +1,107 @@
+{
+  "type": "object",
+  "name": "StudentProfile",
+  "description": "The student's own rhythm settings: sleep window, focus goals and limits.",
+  "properties": {
+    "age_band": {
+      "type": "string",
+      "enum": [
+        "11-13",
+        "14-17",
+        "18+"
+      ],
+      "enumColors": [
+        "blue",
+        "purple",
+        "green"
+      ],
+      "default": "14-17"
+    },
+    "wake_time": {
+      "type": "string",
+      "description": "Usual wake-up time, 24h",
+      "default": "07:00"
+    },
+    "bedtime": {
+      "type": "string",
+      "description": "Target bedtime, 24h",
+      "default": "22:00"
+    },
+    "sleep_goal_hours": {
+      "type": "number",
+      "description": "Target hours of sleep",
+      "default": 9
+    },
+    "focus_goal_minutes": {
+      "type": "number",
+      "description": "Daily focus target in minutes",
+      "default": 90
+    },
+    "session_length_minutes": {
+      "type": "number",
+      "description": "Default focus block length",
+      "default": 45
+    },
+    "break_minutes": {
+      "type": "number",
+      "description": "Break length between blocks",
+      "default": 10
+    },
+    "daily_session_cap": {
+      "type": "number",
+      "description": "Maximum focus blocks per day",
+      "default": 4
+    },
+    "strict_mode": {
+      "type": "boolean",
+      "description": "Strict focus: leaving the timer pauses the block",
+      "default": false
+    },
+    "wind_down_done_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Last day the wind-down routine was completed"
+    }
+  },
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}
