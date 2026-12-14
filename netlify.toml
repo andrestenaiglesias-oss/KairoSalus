@@ -1,4 +1,2 @@
 [build]
-  # Install dependencies before building: the deploy runs the build command directly.
-  command = "npm install && npm run build"
-  publish = "dist/client"
+  command = "npm run build"
