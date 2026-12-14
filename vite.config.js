@@ -16,9 +16,9 @@ export default defineConfig({
     netlify(),
     react(),
   ],
-  build: {
-    rolldownOptions: {
-      external: ["cloudflare:workers"],
+  resolve: {
+    alias: {
+      "cloudflare:workers": "data:text/javascript,export default {};",
     },
   },
 });
