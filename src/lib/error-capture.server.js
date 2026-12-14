@@ -3,6 +3,7 @@
 import { getRequest, getResponseStatus } from "@tanstack/react-start/server";
 import { env, waitUntil } from "cloudflare:workers";
 
+
 // Base44 sends it only on production requests of apps whose owner turned error reporting on.
 const FEED_CONTEXT_HEADER = "x-b44-feed-context";
 const SECRET_MIN_CHARS = 8;
