@@ -16,4 +16,9 @@ export default defineConfig({
     netlify(),
     react(),
   ],
+  build: {
+    rolldownOptions: {
+      external: ["cloudflare:workers"],
+    },
+  },
 });
