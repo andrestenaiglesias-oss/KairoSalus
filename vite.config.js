@@ -16,9 +16,4 @@ export default defineConfig({
     netlify(),
     react(),
   ],
-  resolve: {
-    alias: {
-      "cloudflare:workers": "data:text/javascript,export default {};",
-    },
-  },
 });
